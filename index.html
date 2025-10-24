@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen of the Universe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff69b4;
+            --accent: #ffd700;
+            --dark: #2c003e;
+            --light: #f9f5ff;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .player-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .input-group input {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .category {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        .category i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .question-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .player-turn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            gap: 15px;
+        }
+
+        .player-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .score {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 30px 0;
+            line-height: 1.6;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .answer-input.hidden {
+            opacity: 0;
+            height: 0;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        .points-added {
+            text-align: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pointsAnimation 1s ease;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .actions .btn {
+            flex: 1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .developer {
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--secondary);
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .protection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .protection-message {
+            background: var(--dark);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--danger);
+            max-width: 500px;
+            margin: 20px;
+        }
+
+        .protection-message h2 {
+            color: var(--danger);
+            margin-bottom: 15px;
+        }
+
+        .protection-message p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .close-protection {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden-content {
+            display: none !important;
+        }
+
+        .no-right-click {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .score-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 150px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+
+        .score-sidebar.active {
+            display: block;
+        }
+
+        .score-item {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .score-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .score-name {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .score-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .current-player-indicator {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pointsAnimation {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2.5rem;
+            }
+            
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .player-turn {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .score-sidebar {
+                position: static;
+                transform: none;
+                margin: 20px auto;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container, .question-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="no-right-click">
+    <div id="protectionOverlay" class="protection-overlay">
+        <div class="protection-message">
+            <h2>⚠️ تحذير أمني</h2>
+            <p>تم اكتشاف محاولة الوصول إلى أدوات المطور. هذا الإجراء غير مسموح به في هذا الموقع.</p>
+            <p>الموقع تحت حمايتي انا الملكة فطوم تحاول تخرب لعبتي</p>
+            <p>جميع الحقوق محفوظة &copy;Queen Fatoma</p>
+            <button class="close-protection" onclick="closeProtection()">موافق</button>
+        </div>
+    </div>
+
+    <div id="scoreSidebar" class="score-sidebar">
+        <div class="score-item">
+            <div class="score-name" id="sidebar-player1-name">اللاعب 1</div>
+            <div class="score-value" id="sidebar-player1-score">0</div>
+            <div id="sidebar-player1-indicator" class="current-player-indicator" style="display: none;">دوره الآن</div>
+        </div>
+        <div class="score-item">
+            <div class="score-name" id="sidebar-player2-name">اللاعب 2</div>
+            <div class="score-value" id="sidebar-player2-score">0</div>
+            <div id="sidebar-player2-indicator" class="current-player-indicator" style="display: none;">دوره الآن</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="start-screen" class="screen active">
+            <div class="logo">
+                <h1>Queen of the Universe</h1>
+                <p>شني هاي</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="player-inputs">
+                    <div class="input-group">
+                        <label for="player1">اللاعب الأول</label>
+                        <input type="text" id="player1" placeholder="أدخل اسم اللاعب الأول" maxlength="20">
+                        <div class="error" id="error-player1">يجب أن يكون الاسم 3 أحرف على الأقل</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="player2">اللاعب الثاني</label>
+                        <input type="text" id="player2" placeholder="أدخل اسم اللاعب الثاني" maxlength="20">
+                        <div class="error" id="error-player2">يجب أن يكون الاسم 3 أحرف على الأقل</div>
+                        <div class="error" id="error-same-name">لا يمكن استخدام نفس الاسم للاعبين</div>
+                    </div>
+                </div>
+                
+                <button id="start-btn" class="btn">ابدأ اللعبة</button>
+            </div>
+        </div>
+        
+        <div id="category-screen" class="screen">
+            <div class="logo">
+                <h1>Queen of the Universe</h1>
+                <p id="category-player">اختر نوع الأسئلة</p>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="game-progress"></div>
+            </div>
+            
+            <div class="categories">
+                <div class="category" data-category="dare">
+                    <i>💪</i>
+                    <h3>جرأة</h3>
+                </div>
+                
+                <div class="category" data-category="confession">
+                    <i>🗣️</i>
+                    <h3>اعتراف</h3>
+                </div>
+                
+                <div class="category" data-category="embarrassing">
+                    <i>😳</i>
+                    <h3>محرجة</h3>
+                </div>
+                
+                <div class="category" data-category="random">
+                    <i>🎲</i>
+                    <h3>عشوائي</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div id="question-screen" class="screen">
+            <div class="player-turn">
+                <div class="player-name" id="current-player">اللاعب: فاطمة</div>
+                <div class="score" id="current-score">النقاط: 100</div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question" id="question-text">
+                    ما هو الشيء الذي تخاف منه أكثر من أي شيء آخر؟
+                </div>
+                
+                <div id="points-message" class="points-added"></div>
+                
+                <textarea class="answer-input" id="answer-input" placeholder="اكتب إجابتك هنا..." maxlength="500"></textarea>
+                
+                <div class="actions">
+                    <button id="skip-btn" class="btn btn-secondary">تخطي السؤال</button>
+                    <button id="submit-btn" class="btn">إرسال الإجابة</button>
+                    <button id="next-btn" class="btn" style="display: none;">التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-screen" class="screen">
+            <div class="logo">
+                <h1>Queen of the Universe</h1>
+                <p>النتائج النهائية</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="player-results">
+                    <div class="player-result">
+                        <h3 id="result-player1">اللاعب 1: 0 نقطة</h3>
+                    </div>
+                    <div class="player-result">
+                        <h3 id="result-player2">اللاعب 2: 0 نقطة</h3>
+                    </div>
+                    <div class="winner" id="winner-message" style="margin-top: 20px; text-align: center;"></div>
+                </div>
+                
+                <button id="restart-btn" class="btn">العب مرة أخرى</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="developer">تم تطوير الموقع من قبل: فاطمة</div>
+        <div class="social-links">
+            <a href="#" class="social-link">سناب: f3tim.1</a>
+            <a href="#" class="social-link">تيك توك: f3tim.3</a>
+        </div>
+    </div>
+
+    <div class="hidden-content" id="hiddenData">
+        <div data-protection="q8f25"></div>
+        <div data-security="true"></div>
+    </div>
+
+    <script>
+        function preventDevTools() {
+            const devToolsProtection = setInterval(() => {
+                const widthThreshold = window.outerWidth - window.innerWidth > 100;
+                const heightThreshold = window.outerHeight - window.innerHeight > 100;
+                
+                if (widthThreshold || heightThreshold) {
+                    showProtectionMessage();
+                    clearInterval(devToolsProtection);
+                }
+            }, 1000);
+            
+            function checkDevTools() {
+                const start = Date.now();
+                debugger;
+                const end = Date.now();
+                if (end - start > 100) {
+                    showProtectionMessage();
+                }
+            }
+            setInterval(checkDevTools, 1000);
+        }
+
+        function showProtectionMessage() {
+            document.getElementById('protectionOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            spamConsole();
+        }
+
+        function closeProtection() {
+            document.getElementById('protectionOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function spamConsole() {
+            const messages = [
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security",
+                "Protected by / q8f25 | Developer",
+                "Protected by Fatima Security"
+            ];
+            
+            setInterval(() => {
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                console.log(`%c${randomMessage}`, 'color: #ff0000; font-size: 16px; font-weight: bold;');
+                console.warn(`⚠️ ${randomMessage}`);
+                console.error(`🚫 ${randomMessage}`);
+            }, 500);
+        }
+
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showProtectionMessage();
+            return false;
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                showProtectionMessage();
+                return false;
+            }
+            
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                showProtectionMessage();
+                return false;
+            }
+            
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                showProtectionMessage();
+                return false;
+            }
+            
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                showProtectionMessage();
+                return false;
+            }
+        });
+
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        Object.freeze(Object);
+        Object.freeze(Array.prototype);
+        Object.freeze(Function.prototype);
+
+        const gameData = {
+            players: {
+                player1: { name: '', score: 0, usedQuestions: [] },
+                player2: { name: '', score: 0, usedQuestions: [] }
+            },
+            currentPlayer: 'player1',
+            totalRounds: 0,
+            maxRounds: 10,
+            questions: {
+                dare: [
+                    "ما هو الشيء الذي تخاف منه أكثر من أي شيء آخر؟",
+                    "ما هو أكثر قرار ندمت عليه في حياتك؟",
+                    "ما هو الشيء الذي لا تعرفه عن نفسك؟",
+                    "ما هو الشيء الذي تتمنى أن تغيره في ماضيك؟",
+                    "ما هو أكثر موقف محرج مررت به؟",
+                    "ما هو الشيء الذي تتمنى أن تفعله ولكنك تخشى الفشل؟",
+                    "ما هو الشيء الذي يجعلك تشعر بالضعف؟",
+                    "ما هو الشيء الذي تتمنى أن تتعلمه ولكنك تخشى البدء؟"
+                ],
+                confession: [
+                    "ما هو السر الذي لم تخبر به أحداً من قبل؟",
+                    "ما هو الشيء الذي تشعر بالذنب تجاهه؟",
+                    "ما هو الشيء الذي تتمنى أن تعترف به لشخص ما؟",
+                    "ما هو الشيء الذي تخشى أن يكتشفه الآخرون عنك؟",
+                    "ما هو الشيء الذي تتمنى أن تغفره لنفسك؟",
+                    "ما هو الشيء الذي تخفي عن أقرب الناس إليك؟",
+                    "ما هو الشيء الذي تتمنى أن تعود بالزمن لتغيره؟"
+                ],
+                embarrassing: [
+                    "ما هو أكثر موقف محرج مررت به في المدرسة؟",
+                    "ما هو الشيء الذي فعلته ولم تخبر به أحداً؟",
+                    "ما هو الشيء الذي تتمنى أن تنساه؟",
+                    "ما هو أكثر كذبة قلتها في حياتك؟",
+                    "ما هو الشيء الذي فعلته وشعرت بالخجل منه؟",
+                    "ما هو أكثر موقف محرج حدث لك مع شخص أعجبك؟",
+                    "ما هو الشيء الذي فعلته وندمت عليه ندماً شديداً؟"
+                ],
+                random: [
+                    "ما هو الشيء الذي تتمنى أن تتعلمه في المستقبل؟",
+                    "ما هو الشيء الذي يجعلك سعيداً؟",
+                    "ما هو الشيء الذي يجعلك حزيناً؟",
+                    "ما هو الشيء الذي تتمنى أن تغيره في العالم؟",
+                    "ما هو الشيء الذي تتمنى أن تحققه في حياتك؟",
+                    "ما هو الشيء الذي يجعلك تشعر بالامتنان؟",
+                    "ما هو الشيء الذي تتمنى أن تراه قبل أن تموت؟"
+                ]
+            }
+        };
+
+        const startScreen = document.getElementById('start-screen');
+        const categoryScreen = document.getElementById('category-screen');
+        const questionScreen = document.getElementById('question-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const scoreSidebar = document.getElementById('scoreSidebar');
+        
+        const player1Input = document.getElementById('player1');
+        const player2Input = document.getElementById('player2');
+        const startBtn = document.getElementById('start-btn');
+        const categories = document.querySelectorAll('.category');
+        const currentPlayerElement = document.getElementById('current-player');
+        const currentScoreElement = document.getElementById('current-score');
+        const questionTextElement = document.getElementById('question-text');
+        const answerInput = document.getElementById('answer-input');
+        const skipBtn = document.getElementById('skip-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pointsMessage = document.getElementById('points-message');
+        const categoryPlayer = document.getElementById('category-player');
+        const gameProgress = document.getElementById('game-progress');
+        const resultPlayer1 = document.getElementById('result-player1');
+        const resultPlayer2 = document.getElementById('result-player2');
+        const winnerMessage = document.getElementById('winner-message');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        const sidebarPlayer1Name = document.getElementById('sidebar-player1-name');
+        const sidebarPlayer1Score = document.getElementById('sidebar-player1-score');
+        const sidebarPlayer1Indicator = document.getElementById('sidebar-player1-indicator');
+        const sidebarPlayer2Name = document.getElementById('sidebar-player2-name');
+        const sidebarPlayer2Score = document.getElementById('sidebar-player2-score');
+        const sidebarPlayer2Indicator = document.getElementById('sidebar-player2-indicator');
+        
+        const errorPlayer1 = document.getElementById('error-player1');
+        const errorPlayer2 = document.getElementById('error-player2');
+        const errorSameName = document.getElementById('error-same-name');
+
+        function validateNames() {
+            const player1Name = player1Input.value.trim();
+            const player2Name = player2Input.value.trim();
+            
+            let isValid = true;
+            
+            if (player1Name.length < 3) {
+                errorPlayer1.style.display = 'block';
+                isValid = false;
+            } else {
+                errorPlayer1.style.display = 'none';
+            }
+            
+            if (player2Name.length < 3) {
+                errorPlayer2.style.display = 'block';
+                isValid = false;
+            } else {
+                errorPlayer2.style.display = 'none';
+            }
+            
+            if (player1Name.toLowerCase() === player2Name.toLowerCase()) {
+                errorSameName.style.display = 'block';
+                isValid = false;
+            } else {
+                errorSameName.style.display = 'none';
+            }
+            
+            return isValid;
+        }
+
+        function updateScoreSidebar() {
+            sidebarPlayer1Name.textContent = gameData.players.player1.name;
+            sidebarPlayer1Score.textContent = gameData.players.player1.score;
+            sidebarPlayer2Name.textContent = gameData.players.player2.name;
+            sidebarPlayer2Score.textContent = gameData.players.player2.score;
+            
+            if (gameData.currentPlayer === 'player1') {
+                sidebarPlayer1Indicator.style.display = 'block';
+                sidebarPlayer2Indicator.style.display = 'none';
+            } else {
+                sidebarPlayer1Indicator.style.display = 'none';
+                sidebarPlayer2Indicator.style.display = 'block';
+            }
+        }
+
+        startBtn.addEventListener('click', () => {
+            if (validateNames()) {
+                gameData.players.player1.name = player1Input.value.trim();
+                gameData.players.player2.name = player2Input.value.trim();
+                gameData.totalRounds = 0;
+                gameData.players.player1.usedQuestions = [];
+                gameData.players.player2.usedQuestions = [];
+                
+                startScreen.classList.remove('active');
+                scoreSidebar.classList.add('active');
+                updateScoreSidebar();
+                showCategoryScreen();
+            }
+        });
+
+        function showCategoryScreen() {
+            updateProgressBar();
+            categoryPlayer.textContent = `اختر نوع الأسئلة`;
+            categoryScreen.classList.add('active');
+        }
+
+        function updateProgressBar() {
+            const progress = (gameData.totalRounds / gameData.maxRounds) * 100;
+            gameProgress.style.width = `${progress}%`;
+        }
+
+        function getRandomQuestion(category) {
+            const currentPlayerData = gameData.players[gameData.currentPlayer];
+            const availableQuestions = gameData.questions[category].filter(
+                question => !currentPlayerData.usedQuestions.includes(question)
+            );
+            
+            if (availableQuestions.length === 0) {
+                currentPlayerData.usedQuestions = [];
+                return gameData.questions[category][Math.floor(Math.random() * gameData.questions[category].length)];
+            }
+            
+            const randomQuestion = availableQuestions[Math.floor(Math.random() * availableQuestions.length)];
+            currentPlayerData.usedQuestions.push(randomQuestion);
+            return randomQuestion;
+        }
+
+        categories.forEach(category => {
+            category.addEventListener('click', () => {
+                const categoryType = category.getAttribute('data-category');
+                const randomQuestion = getRandomQuestion(categoryType);
+                
+                questionTextElement.textContent = randomQuestion;
+                answerInput.value = '';
+                pointsMessage.textContent = '';
+                answerInput.classList.remove('hidden');
+                submitBtn.style.display = 'block';
+                skipBtn.style.display = 'block';
+                nextBtn.style.display = 'none';
+                
+                updatePlayerTurn();
+                
+                categoryScreen.classList.remove('active');
+                questionScreen.classList.add('active');
+            });
+        });
+
+        function updatePlayerTurn() {
+            const currentPlayer = gameData.players[gameData.currentPlayer];
+            currentPlayerElement.textContent = `اللاعب: ${currentPlayer.name}`;
+            currentScoreElement.textContent = `النقاط: ${currentPlayer.score}`;
+            updateScoreSidebar();
+        }
+
+        skipBtn.addEventListener('click', () => {
+            switchPlayer();
+            categoryScreen.classList.add('active');
+            questionScreen.classList.remove('active');
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (answerInput.value.trim() === '') {
+                alert('يرجى كتابة إجابة قبل الإرسال');
+                return;
+            }
+            
+            gameData.players[gameData.currentPlayer].score += 100;
+            
+            pointsMessage.textContent = `+100 نقطة! ${gameData.players[gameData.currentPlayer].name} الآن لديه ${gameData.players[gameData.currentPlayer].score} نقطة`;
+            
+            answerInput.classList.add('hidden');
+            submitBtn.style.display = 'none';
+            skipBtn.style.display = 'none';
+            nextBtn.style.display = 'block';
+            
+            updatePlayerTurn();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            gameData.totalRounds++;
+            
+            switchPlayer();
+            
+            if (gameData.totalRounds >= gameData.maxRounds) {
+                showResults();
+            } else {
+                categoryScreen.classList.add('active');
+                questionScreen.classList.remove('active');
+            }
+        });
+
+        function switchPlayer() {
+            gameData.currentPlayer = gameData.currentPlayer === 'player1' ? 'player2' : 'player1';
+        }
+
+        function showResults() {
+            const player1 = gameData.players.player1;
+            const player2 = gameData.players.player2;
+            
+            resultPlayer1.textContent = `${player1.name}: ${player1.score} نقطة`;
+            resultPlayer2.textContent = `${player2.name}: ${player2.score} نقطة`;
+            
+            if (player1.score > player2.score) {
+                winnerMessage.textContent = `🎉 ${player1.name} هو الفائز! 🎉`;
+                winnerMessage.style.color = 'var(--accent)';
+            } else if (player2.score > player1.score) {
+                winnerMessage.textContent = `🎉 ${player2.name} هو الفائز! 🎉`;
+                winnerMessage.style.color = 'var(--accent)';
+            } else {
+                winnerMessage.textContent = `⚖️ التعادل! ⚖️`;
+                winnerMessage.style.color = 'var(--secondary)';
+            }
+            
+            questionScreen.classList.remove('active');
+            scoreSidebar.classList.remove('active');
+            resultsScreen.classList.add('active');
+        }
+
+        restartBtn.addEventListener('click', () => {
+            resultsScreen.classList.remove('active');
+            startScreen.classList.add('active');
+            
+            player1Input.value = '';
+            player2Input.value = '';
+            gameData.players.player1.score = 0;
+            gameData.players.player2.score = 0;
+            gameData.totalRounds = 0;
+            gameData.currentPlayer = 'player1';
+        });
+
+        preventDevTools();
+        
+        console.log('%cProtected by / q8f25 | Developer', 'color: #00ff00; font-size: 18px; font-weight: bold;');
+        console.log('%c⚠️ Warning: This browser feature is for developers only.', 'color: #ff9900; font-size: 14px;');
+        
+        updatePlayerTurn();
+    </script>
+</body>
+</html>
